@@ -1,8 +1,8 @@
-const Player = function(name,score,marker){
+const player = function(name,score,marker){
     return {name,score,marker};
-}
+}();
 
-const Gameboard = (function(){
+const gameboard = (() => {
     let board = ["","","","","","","","",""];
 
     const getBoard = () => {
@@ -23,5 +23,6 @@ const Gameboard = (function(){
         board = ["","","","","","","","",""];
     };
     
-    return {getBoard,placeMark,resetBoard};
+    return { getBoard, placeMark, resetBoard };
 })();
+
