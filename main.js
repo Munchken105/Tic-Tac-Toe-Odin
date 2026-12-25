@@ -1,12 +1,43 @@
-const player = function(name,score,marker){
+const Player = function(name,score,marker){
     return {name,score,marker};
-}();
+};
+
+// when checking for makers make sure the markers match. check for each marker sepreatly in one pass I dont want to pass twice.
+// for rows loop through the first row if the first row is is filled with the same marker than the marker that is associted with that player wins.
+// for columns check the second 2nd row if there is a marker above and bellow than we can than the marker that is associated with that player wins.
+// for diagonal 1 check the 2nd row 2nd column if there is a marker, than check row 1 and column 1 than if there is a marker there check if there is a marker at row 3 column 3
+// for diagonal 2 check the 2nd row 2nd column if there is a marker, than check row 1 and column 3 than if there is a marker there check if there is a marker at row 3 column 1.
+// tie if the board is full and no checks pass than it is a tie
+// store a array with winning positions a popular method online
+//https://www.codedex.io/projects/build-tic-tac-toe-with-javascript / this is the store array with winning positions method repurosed for my code
 
 const gameboard = (() => {
     let board = ["","","","","","","","",""];
 
     const getBoard = () => {
         return board;
+    };
+
+    const checkWin = (player) => {
+        const conditions = [
+            [0, 1, 2],
+            [3, 4, 5],
+            [6, 7, 8],
+            [0, 3, 6],
+            [1, 4, 7],
+            [2, 5, 8],
+            [0, 4, 8],
+            [2, 4, 6],
+        ];
+        return conditions.some((condition)=> {
+            //array destructuring
+            const [a, b, c] = condition;
+            return(
+                board[a] === player.marker &&
+                board[b] === player.marker &&
+                board[c] === player.marker
+            );
+        });
     };
 
     const placeMark =  (index, marker) => {
@@ -22,7 +53,66 @@ const gameboard = (() => {
     const resetBoard = () => {
         board = ["","","","","","","","",""];
     };
-    
-    return { getBoard, placeMark, resetBoard };
+    return { getBoard, placeMark, resetBoard, checkWin };
 })();
+
+
+const game = () => {
+    let gameOver = false;
+    let p1 = Player("Player 1", 0, "X");
+    let p2 = Player("Player 2", 0, "O");
+    let currPlayer = p1;
+    
+    while(!gameOver){
+        //start with p1 than move to p2 and switch between p1 and p2 between each marker
+
+
+        if(currPlayer.placeMark(index,currPlayer.marker)){
+            if(currPlayer.checkWin()){
+                //logic for winning
+                console.log(`${currPlayer} Wins!`);
+                currPlayer.score++;
+            }
+            //bassicaly if currPlayer is p1 switch to p2 if its p2 than switch to p1 tenary opreators are silly
+            currPlayer === p1 ? currPlayer = p2 : currPlayer = p1 ;
+        }
+    }
+}
+
+
+//win conditions
+// a row a column or diagonal
+
+//  X  X  X
+// "" "" ""
+// "" "" ""
+
+// "" "" ""
+//  X  X  X
+// "" "" ""
+
+// "" "" ""
+// "" "" ""
+//  X  X  X
+
+// X "" ""
+// X "" ""
+// X "" ""
+
+// ""  X ""
+// ""  X ""
+// ""  X ""
+
+// "" "" X
+// "" "" X
+// "" "" X
+
+// X "" ""
+// "" X ""
+// "" "" X
+
+// "" "" X
+// "" X ""
+// X "" ""
+
 
