@@ -67,10 +67,11 @@ const game = () => {
     while(!gameOver){
         //start with p1 than move to p2 and switch between p1 and p2 between each marker
         console.log(board);
-        if(currPlayer.placeMark(index,currPlayer.marker)){
-            if(currPlayer.checkWin()){
+        let index = parseInt(prompt("what index do you want to place your marker"));
+        if(gameboard.placeMark(index,currPlayer.marker)){
+            if(gameboard.checkWin(currPlayer)){
                 //logic for winning
-                console.log(`${currPlayer} Wins!`);
+                console.log(`${currPlayer.name} Wins!`);
                 currPlayer.score++;
                 gameboard.resetBoard();
                 gameOver = true
