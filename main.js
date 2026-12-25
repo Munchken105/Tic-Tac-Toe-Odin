@@ -62,16 +62,18 @@ const game = () => {
     let p1 = Player("Player 1", 0, "X");
     let p2 = Player("Player 2", 0, "O");
     let currPlayer = p1;
-    
+    let board = gameboard.getBoard();
+
     while(!gameOver){
         //start with p1 than move to p2 and switch between p1 and p2 between each marker
-
-
+        console.log(board);
         if(currPlayer.placeMark(index,currPlayer.marker)){
             if(currPlayer.checkWin()){
                 //logic for winning
                 console.log(`${currPlayer} Wins!`);
                 currPlayer.score++;
+                gameboard.resetBoard();
+                gameOver = true
             }
             //bassicaly if currPlayer is p1 switch to p2 if its p2 than switch to p1 tenary opreators are silly
             currPlayer === p1 ? currPlayer = p2 : currPlayer = p1 ;
