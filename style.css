@@ -2,6 +2,20 @@ body {
     margin: 0;
 }
 
+#reset-btn {
+    border-radius: 8px;
+    border: 1px solid black;
+    min-width: 120px;
+    min-height: 32px;
+    font-size: larger;
+}
+
+#reset-div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
 .header {
     background-color: aqua;
     display: flex;

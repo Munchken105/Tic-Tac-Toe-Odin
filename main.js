@@ -71,6 +71,20 @@ const game = (() => {
 
     };
 
+    const createResetBtn = () => {
+            const resetDiv = document.querySelector("#reset-div");
+            const resetBtn = document.createElement("button");
+            resetBtn.id = "reset-btn";
+            resetBtn.textContent = "Rematch?";
+            resetDiv.appendChild(resetBtn);
+    };
+
+    const delResetBtn = () => {
+        const resetDiv = document.querySelector("#reset-div");
+        const resetBtn = document.querySelector("#reset-btn");
+        resetDiv.removeChild(resetBtn);
+    };
+
     const playTurn = (index) => {
         //make it so the board pops up
 
@@ -85,24 +99,25 @@ const game = (() => {
                 currPlayer.score++;
                 displayDriver.renderScore(p1,p2);
                 gameOver = true;
+                createResetBtn();
                 return;
             }
             //bassicaly if currPlayer is p1 switch to p2 if its p2 than switch to p1 tenary opreators are silly
             currPlayer === p1 ? (currPlayer = p2) : (currPlayer = p1);
         }
-
         if(gameboard.checkTie()){
             gameOver = true;
+            createResetBtn();
             return;
         }
     };
-
     const resetGame = () => {
         //if reset btn is pushed than reset the board and the display driver
-        const resetBtn = document.querySelector("#reset-btn");
-        resetBtn.addEventListener("click", () =>{
+        const resetDiv = document.querySelector("#reset-div");
+        resetDiv.addEventListener("click", () =>{
             displayDriver.resetBoard();
             gameboard.resetBoard();
+            delResetBtn();
             gameOver = false;
         });
     };
