@@ -96,11 +96,23 @@ const game = (() => {
             return;
         }
     };
-    return { playTurn, init };
+
+    const resetGame = () => {
+        //if reset btn is pushed than reset the board and the display driver
+        const resetBtn = document.querySelector("#reset-btn");
+        resetBtn.addEventListener("click", () =>{
+            displayDriver.resetBoard();
+            gameboard.resetBoard();
+            gameOver = false;
+        });
+    };
+    return { playTurn, init, resetGame };
 })();
 
 const displayDriver = (() => {
     const board = document.querySelector("#gameboard");
+    const sqElements = document.querySelectorAll(".sq");
+
     const init = (() => {
         board.addEventListener("click", (e) => {
             //place current marker
@@ -116,7 +128,6 @@ const displayDriver = (() => {
 
     const renderBoard = () => {
         const board = gameboard.getBoard();
-        const sqElements = document.querySelectorAll(".sq");
 
         board.forEach((marker, index ) => {
             const sq = document.querySelector(`[data-sq="${index}"]`);
@@ -138,11 +149,12 @@ const displayDriver = (() => {
             })
         }
 
-    return { init, renderBoard, renderScore }
+    return { init, renderBoard, renderScore, resetBoard }
 })();
 
 displayDriver.init();
 game.init();
+game.resetGame();
 
 
 
