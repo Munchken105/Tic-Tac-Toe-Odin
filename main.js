@@ -17,7 +17,6 @@ const gameboard = (() => {
     const getBoard = () => {
         return board;
     };
-
     const checkWin = (player) => {
         const conditions = [
             [0, 1, 2],
@@ -40,6 +39,12 @@ const gameboard = (() => {
         });
     };
 
+    const checkTie = () => {
+        return board.every((value) => {
+            return value !==  "";
+        });
+    };
+
     const placeMark = (index, marker) => {
         if (board[index] === "") {
             board[index] = marker;
@@ -52,7 +57,8 @@ const gameboard = (() => {
     const resetBoard = () => {
         board = ["", "", "", "", "", "", "", "", ""];
     };
-    return { getBoard, placeMark, resetBoard, checkWin };
+
+    return { getBoard, placeMark, resetBoard, checkWin, checkTie };
 })();
 
 const game = (() => {
@@ -69,18 +75,25 @@ const game = (() => {
         //make it so the board pops up
 
         if (gameOver) return;
+        
         if (gameboard.placeMark(index, currPlayer.marker)) {
             displayDriver.renderBoard();
             if (gameboard.checkWin(currPlayer)) {
                 //logic for winning
                 console.log(`${currPlayer.name} Wins!`);
+                //
                 currPlayer.score++;
                 displayDriver.renderScore(p1,p2);
-                gameboard.resetBoard();
                 gameOver = true;
+                return;
             }
             //bassicaly if currPlayer is p1 switch to p2 if its p2 than switch to p1 tenary opreators are silly
             currPlayer === p1 ? (currPlayer = p2) : (currPlayer = p1);
+        }
+
+        if(gameboard.checkTie()){
+            gameOver = true;
+            return;
         }
     };
     return { playTurn, init };
@@ -103,6 +116,7 @@ const displayDriver = (() => {
 
     const renderBoard = () => {
         const board = gameboard.getBoard();
+        const sqElements = document.querySelectorAll(".sq");
 
         board.forEach((marker, index ) => {
             const sq = document.querySelector(`[data-sq="${index}"]`);
@@ -116,6 +130,12 @@ const displayDriver = (() => {
 
             p1Text.textContent = `${p1.name} Score: ${p1.score}`;
             p2Text.textContent = `${p2.name} Score: ${p2.score}`;
+        }
+
+        const resetBoard = () => {
+            sqElements.forEach((sq) => {
+                sq.textContent = "";
+            })
         }
 
     return { init, renderBoard, renderScore }
