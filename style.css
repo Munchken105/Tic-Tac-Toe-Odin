@@ -1,0 +1,28 @@
+body {
+    margin: 0;
+}
+
+.header {
+
+}
+
+#gameboard {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr 1fr;
+
+    width: 450px;
+    aspect-ratio: 1 / 1;
+    margin: 30px auto;
+    gap: 5px;
+}
+
+#gameboard > div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border: 2px solid black;
+    font-size: 64px;
+    cursor: pointer;
+}

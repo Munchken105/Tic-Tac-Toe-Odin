@@ -1,5 +1,5 @@
-const Player = function(name,score,marker){
-    return {name,score,marker};
+const Player = function (name, score, marker) {
+    return { name, score, marker };
 };
 
 // when checking for makers make sure the markers match. check for each marker sepreatly in one pass I dont want to pass twice.
@@ -12,7 +12,7 @@ const Player = function(name,score,marker){
 //https://www.codedex.io/projects/build-tic-tac-toe-with-javascript / this is the store array with winning positions method repurosed for my code
 
 const gameboard = (() => {
-    let board = ["","","","","","","","",""];
+    let board = ["", "", "", "", "", "", "", "", ""];
 
     const getBoard = () => {
         return board;
@@ -29,10 +29,10 @@ const gameboard = (() => {
             [0, 4, 8],
             [2, 4, 6],
         ];
-        return conditions.some((condition)=> {
+        return conditions.some((condition) => {
             //array destructuring
             const [a, b, c] = condition;
-            return(
+            return (
                 board[a] === player.marker &&
                 board[b] === player.marker &&
                 board[c] === player.marker
@@ -40,47 +40,78 @@ const gameboard = (() => {
         });
     };
 
-    const placeMark =  (index, marker) => {
-        if(board[index] === ""){
+    const placeMark = (index, marker) => {
+        if (board[index] === "") {
             board[index] = marker;
             return true;
-        }
-        else {
+        } else {
             return false;
         }
     };
 
     const resetBoard = () => {
-        board = ["","","","","","","","",""];
+        board = ["", "", "", "", "", "", "", "", ""];
     };
     return { getBoard, placeMark, resetBoard, checkWin };
 })();
 
-
-const game = () => {
+const game = (() => {
     let gameOver = false;
     let p1 = Player("Player 1", 0, "X");
     let p2 = Player("Player 2", 0, "O");
     let currPlayer = p1;
     let board = gameboard.getBoard();
 
-    while(!gameOver){
-        //start with p1 than move to p2 and switch between p1 and p2 between each marker
-        console.log(board);
-        let index = parseInt(prompt("what index do you want to place your marker"));
-        if(gameboard.placeMark(index,currPlayer.marker)){
-            if(gameboard.checkWin(currPlayer)){
+    const playTurn = (index) => {
+        //make it so the board pops up
+
+        if (gameOver) return;
+        if (gameboard.placeMark(index, currPlayer.marker)) {
+            displayDriver.renderBoard();
+            if (gameboard.checkWin(currPlayer)) {
                 //logic for winning
                 console.log(`${currPlayer.name} Wins!`);
                 currPlayer.score++;
                 gameboard.resetBoard();
-                gameOver = true
+                gameOver = true;
             }
             //bassicaly if currPlayer is p1 switch to p2 if its p2 than switch to p1 tenary opreators are silly
-            currPlayer === p1 ? currPlayer = p2 : currPlayer = p1 ;
+            currPlayer === p1 ? (currPlayer = p2) : (currPlayer = p1);
         }
+    };
+    return { playTurn };
+})();
+
+const displayDriver = (() => {
+    const board = document.querySelector("#gameboard");
+    const init = (() => {
+        board.addEventListener("click", (e) => {
+            //place current marker
+            const sq = e.target.closest("[data-sq]");
+
+            if (!sq) return;
+
+            const index = Number(sq.dataset.sq);
+
+            game.playTurn(index);
+        });
+    });
+
+    const renderBoard = () => {
+        const board = gameboard.getBoard();
+
+        board.forEach((marker, index ) => {
+            const sq = document.querySelector(`[data-sq="${index}"]`);
+            sq.textContent = marker;
+        });
     }
-}
+    return { init, renderBoard }
+})();
+
+
+displayDriver.init();
+
+
 
 
 //win conditions
@@ -117,5 +148,3 @@ const game = () => {
 // "" "" X
 // "" X ""
 // X "" ""
-
-
