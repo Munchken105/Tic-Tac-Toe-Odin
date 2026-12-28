@@ -3,7 +3,18 @@ body {
 }
 
 .header {
+    background-color: aqua;
+    display: flex;
+    gap: 100px;
+    justify-content: center;
+}
 
+#p1{
+    justify-self: flex-start;
+}
+
+#p2 {
+    justify-self: flex-end;
 }
 
 #gameboard {

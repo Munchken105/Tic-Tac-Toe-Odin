@@ -60,7 +60,10 @@ const game = (() => {
     let p1 = Player("Player 1", 0, "X");
     let p2 = Player("Player 2", 0, "O");
     let currPlayer = p1;
-    let board = gameboard.getBoard();
+    const init = () => {
+        displayDriver.renderScore(p1,p2)
+
+    };
 
     const playTurn = (index) => {
         //make it so the board pops up
@@ -72,6 +75,7 @@ const game = (() => {
                 //logic for winning
                 console.log(`${currPlayer.name} Wins!`);
                 currPlayer.score++;
+                displayDriver.renderScore(p1,p2);
                 gameboard.resetBoard();
                 gameOver = true;
             }
@@ -79,7 +83,7 @@ const game = (() => {
             currPlayer === p1 ? (currPlayer = p2) : (currPlayer = p1);
         }
     };
-    return { playTurn };
+    return { playTurn, init };
 })();
 
 const displayDriver = (() => {
@@ -105,11 +109,20 @@ const displayDriver = (() => {
             sq.textContent = marker;
         });
     }
-    return { init, renderBoard }
+
+        const renderScore = (p1, p2) => {
+            const p1Text = document.querySelector("#p1");
+            const p2Text = document.querySelector("#p2")
+
+            p1Text.textContent = `${p1.name} Score: ${p1.score}`;
+            p2Text.textContent = `${p2.name} Score: ${p2.score}`;
+        }
+
+    return { init, renderBoard, renderScore }
 })();
 
-
 displayDriver.init();
+game.init();
 
 
 
